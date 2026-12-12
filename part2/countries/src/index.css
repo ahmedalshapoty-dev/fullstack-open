@@ -1,0 +1,87 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+  background: #f4f7fb;
+  color: #202938;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  color: #183b63;
+}
+
+.search {
+  margin: 20px 0;
+}
+
+input {
+  margin: 10px;
+  padding: 10px;
+  min-width: 230px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+button {
+  margin-left: 12px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 5px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.country-list li {
+  padding: 8px;
+}
+
+.country-details {
+  margin-top: 25px;
+}
+
+.flag {
+  display: block;
+  width: 220px;
+  max-height: 150px;
+  object-fit: contain;
+  margin: 20px 0;
+}
+
+.weather {
+  background: #eaf3ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.warning {
+  color: #9a6700;
+  background: #fff3cd;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.error {
+  color: #b42318;
+  background: #fee2e2;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.credit {
+  font-size: 12px;
+  color: #64748b;
+}
