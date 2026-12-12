@@ -1,0 +1,31 @@
+{
+    "name": "phonebook",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "node test-api.js",
+        "start": "node index.js",
+        "dev": "node --watch index.js",
+        "build:ui": "npm --prefix ../../part2/phonebook run build",
+        "mongo": "node mongo.js",
+        "test:api": "node test-api.js",
+        "lint": "eslint ."
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "mongoose": "^9.13.4",
+        "morgan": "^1.12.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@stylistic/eslint-plugin": "^6.1.0",
+        "eslint": "^10.17.0",
+        "globals": "^17.15.0"
+    }
+}

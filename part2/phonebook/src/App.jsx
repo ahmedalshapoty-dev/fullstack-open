@@ -10,11 +10,14 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
-
   const [notification, setNotification] = useState({
     message: '',
     type: ''
   })
+
+  const notify = (message, type = 'success') => {
+    setNotification({ message, type })
+  }
 
   useEffect(() => {
     personsService.getAll()
@@ -29,7 +32,7 @@ const App = () => {
   }, [])
 
   useEffect(() => {
-    if (!notification.message) return
+    if (!notification.message) return undefined
 
     const timeoutId = setTimeout(() => {
       setNotification({ message: '', type: '' })
@@ -37,10 +40,6 @@ const App = () => {
 
     return () => clearTimeout(timeoutId)
   }, [notification])
-
-  const notify = (message, type = 'success') => {
-    setNotification({ message, type })
-  }
 
   const addPerson = async event => {
     event.preventDefault()
@@ -64,25 +63,17 @@ const App = () => {
 
       if (!confirmed) return
 
-      const changedPerson = {
-        ...existing,
-        number
-      }
-
       try {
-        const updated = await personsService.update(
-          existing.id,
-          changedPerson
-        )
+        const updated = await personsService.update(existing.id, {
+          ...existing,
+          number
+        })
 
         setPersons(current =>
-          current.map(person =>
-            person.id === existing.id ? updated : person
-          )
+          current.map(person => person.id === existing.id ? updated : person)
         )
 
         notify(`Updated ${updated.name}'s number`)
-
         setNewName('')
         setNewNumber('')
       } catch (error) {
@@ -90,13 +81,9 @@ const App = () => {
           setPersons(current =>
             current.filter(person => person.id !== existing.id)
           )
-
-          notify(
-            `${existing.name} was already removed from the server`,
-            'error'
-          )
+          notify(`${existing.name} was already removed from the server`, 'error')
         } else {
-          notify('Could not update the number', 'error')
+          notify(error.response?.data?.error || 'Could not update the number', 'error')
         }
       }
 
@@ -104,38 +91,31 @@ const App = () => {
     }
 
     try {
-      const created = await personsService.create({
-        name,
-        number
-      })
-
+      const created = await personsService.create({ name, number })
       setPersons(current => current.concat(created))
       setNewName('')
       setNewNumber('')
-
-      notify(`Added ${name}`)
-    } catch {
-      notify('Could not add person', 'error')
+      notify(`Added ${created.name}`)
+    } catch (error) {
+      notify(error.response?.data?.error || 'Could not add person', 'error')
     }
   }
 
   const deletePerson = async person => {
-    const confirmed = window.confirm(
-      `Delete ${person.name}?`
-    )
-
+    const confirmed = window.confirm(`Delete ${person.name}?`)
     if (!confirmed) return
 
     try {
       await personsService.remove(person.id)
-
-      setPersons(current =>
-        current.filter(item => item.id !== person.id)
-      )
-
+      setPersons(current => current.filter(item => item.id !== person.id))
       notify(`Deleted ${person.name}`)
-    } catch {
-      notify(`Could not delete ${person.name}`, 'error')
+    } catch (error) {
+      if (error.response?.status === 404) {
+        setPersons(current => current.filter(item => item.id !== person.id))
+        notify(`${person.name} was already removed from the server`, 'error')
+      } else {
+        notify(error.response?.data?.error || `Could not delete ${person.name}`, 'error')
+      }
     }
   }
 
