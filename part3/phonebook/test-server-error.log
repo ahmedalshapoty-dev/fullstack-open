@@ -1,6 +1,0 @@
-◇ injected env (1) from .env
-E11000 duplicate key error collection: phonebook.people index: nameKey_1 dup key: { nameKey: "fso test 1797090191074" }
-Person validation failed: name: Path `name` (`Al`, length 2) is shorter than the minimum allowed length (3).
-Person validation failed: number: 1-22334455 is not a valid phone number!
-Person validation failed: number: 1-123456 is not a valid phone number!
-Cast to ObjectId failed for value "not-a-mongodb-id" (type string) at path "_id" for model "Person"
